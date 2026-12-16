@@ -5,6 +5,7 @@ import com.foodflow.user_management_service.dto.LoginResponseDTO;
 import com.foodflow.user_management_service.dto.RegisterRequestDTO;
 import com.foodflow.user_management_service.dto.UserDTO;
 import com.foodflow.user_management_service.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,12 +17,12 @@ public class UserController {
         this.userService = userService;
     }
 @PostMapping("/register")
-public UserDTO register(@RequestBody RegisterRequestDTO request){
+public UserDTO register(@Valid @RequestBody RegisterRequestDTO request){
         return userService.register(request);
 }
 
 @PostMapping("/login")
-    public LoginResponseDTO login(@RequestBody LoginRequestDTO request){
+    public LoginResponseDTO login(@Valid @RequestBody LoginRequestDTO request){
         return userService.login(request);
 }
 @GetMapping("/test")
