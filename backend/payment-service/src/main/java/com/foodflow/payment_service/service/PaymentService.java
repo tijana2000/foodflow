@@ -1,6 +1,7 @@
 package com.foodflow.payment_service.service;
 
 import com.foodflow.payment_service.dto.CreatePaymentRequest;
+import com.foodflow.payment_service.exception.NotFoundException;
 import com.foodflow.payment_service.model.Payment;
 import com.foodflow.payment_service.repository.PaymentRepository;
 import org.springframework.stereotype.Service;
@@ -32,7 +33,7 @@ public class PaymentService {
     }
     public Payment getPaymentById(Long id){
         return paymentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Payment not found"));
+                .orElseThrow(() -> new NotFoundException("Payment not found"));
     }
     public List<Payment> getPaymentByOrderId(Long orderId){
         return paymentRepository.findByOrderId(orderId);
