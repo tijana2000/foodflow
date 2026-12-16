@@ -1,10 +1,10 @@
 import { API_ROUTES } from '../constants/apiRoutes';
 import { apiClient } from './apiClient';
-import type { AuthResponse, LoginRequest, RegistrationRequest } from '../types/authTypes';
+import type { AuthResponse, LoginRequest, RegistrationRequest, User } from '../types/authTypes';
 export const registerUser = async (
     request: RegistrationRequest,
-): Promise<AuthResponse> => {
-    const response = await apiClient.post<AuthResponse>(
+): Promise<User> => {
+    const response = await apiClient.post<User>(
         `${API_ROUTES.AUTH}/register`,
         request,
     );

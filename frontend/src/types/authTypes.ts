@@ -10,9 +10,15 @@ export interface LoginRequest {
     password: string;
 }
 
+export interface User {
+    id: number;
+    fullName: string;
+    email: string;
+    active: boolean;
+    roles: string[];
+}
+
 export interface AuthResponse {
     token: string;
-    userId: number;
-    username: string;
-    email: string;
+    user: User;
 }

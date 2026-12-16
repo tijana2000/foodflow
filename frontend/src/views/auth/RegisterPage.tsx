@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { registerUser } from '../../services/authService';
+import { loginUser, registerUser } from '../../services/authService';
+import { getErrorMessage } from '../../services/apiError';
 import { setCredentials } from '../../store/authSlice';
 import { useAppDispatch } from '../../store/hooks';
 import { ROUTES } from '../../constants/routes';
@@ -31,12 +32,16 @@ const RegisterPage = () => {
         setIsLoading(true);
         setErrorMessage('');
         try {
-            const response = await registerUser(formData);
+            await registerUser(formData);
+            const response = await loginUser({
+                email: formData.email,
+                password: formData.password,
+            });
 
             dispatch(setCredentials(response));
             navigate(ROUTES.RESTAURANTS);
-        } catch {
-            setErrorMessage('Registration failed. Please check your data');
+        } catch (error) {
+            setErrorMessage(getErrorMessage(error, 'Registration failed. Please try again.'));
         } finally {
             setIsLoading(false);
         }
@@ -53,9 +58,9 @@ const RegisterPage = () => {
                 <h1>Create an account</h1>
                 <p>Sign up with your valid email and password.</p>
                 <form onSubmit={handleSubmit} className={styles.form}>
-                    <input name="fullName" placeholder="Full name" value={formData.fullName} onChange={handleChange} />
-                    <input name="email" placeholder="Email" value={formData.email} onChange={handleChange} />
-                    <input name="password" placeholder="Password" type="password" value={formData.password} onChange={handleChange} />
+                    <input name="fullName" required placeholder="Full name" value={formData.fullName} onChange={handleChange} />
+                    <input name="email" type="email" required placeholder="Email" value={formData.email} onChange={handleChange} />
+                    <input name="password" placeholder="Password" type="password" required minLength={8} maxLength={72} value={formData.password} onChange={handleChange} />
                     
 
                     {errorMessage && <p>{errorMessage}</p>}

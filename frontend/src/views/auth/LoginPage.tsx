@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { loginUser } from '../../services/authService';
+import { getErrorMessage } from '../../services/apiError';
 import { setCredentials } from '../../store/authSlice';
 import { useAppDispatch } from '../../store/hooks';
 import { ROUTES } from '../../constants/routes';
@@ -31,8 +32,8 @@ const LoginPage = () => {
      const response = await loginUser(formData);
      dispatch(setCredentials(response));
      navigate(ROUTES.RESTAURANTS);
-   } catch {
-     setErrorMessage('Login failed. Please check your email and password.');
+   } catch (error) {
+     setErrorMessage(getErrorMessage(error, 'Login failed. Please try again.'));
    } finally {
      setIsLoading(false);
    }
@@ -46,8 +47,8 @@ return (
 <h1>Welcome back</h1>
 <p>Login with your email and password.</p>
 <form onSubmit={handleSubmit} className={styles.form}>
-<input name="email" placeholder="Email" value={formData.email} onChange={handleChange} />
-<input name="password" placeholder="Password" type="password" value={formData.password} onChange={handleChange} />
+<input name="email" type="email" required placeholder="Email" value={formData.email} onChange={handleChange} />
+<input name="password" placeholder="Password" type="password" required value={formData.password} onChange={handleChange} />
        {errorMessage && <p>{errorMessage}</p>}
 <button type="submit" disabled={isLoading} className={styles.primaryButton}>
          {isLoading ? 'Logging in...' : 'Login'}

@@ -12,7 +12,7 @@ const RestaurantsPage = () => {
     }, []);
 
     return (
-        <main>
+        <main className={styles.container}>
             <h1>Restaurants</h1>
             <div className={styles.grid}>
 
