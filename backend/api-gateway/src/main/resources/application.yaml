@@ -32,6 +32,9 @@ spring:
                 - Path=/api/payments,/api/payments/**
               filters:
                 - StripPrefix=1
+jwt:
+  secret: ${JWT_SECRET}
+
 eureka:
   client:
     service-url:

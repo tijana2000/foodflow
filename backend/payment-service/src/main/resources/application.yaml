@@ -8,13 +8,12 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/foodflow_payment_db
     username: root
-    password: Lenovothink2000!
+    password: ${DB_PASSWORD}
 
-
-jpa:
-  hibernate:
-    ddl-auto: update
-  show-sql: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
 
 eureka:
   client:

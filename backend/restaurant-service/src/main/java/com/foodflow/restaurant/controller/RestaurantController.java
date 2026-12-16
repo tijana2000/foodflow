@@ -4,6 +4,7 @@ import com.foodflow.restaurant.dto.CreateMenuItemDTO;
 import com.foodflow.restaurant.dto.CreateRestaurantDTO;
 import com.foodflow.restaurant.dto.MenuItemDTO;
 import com.foodflow.restaurant.dto.RestaurantDTO;
+import com.foodflow.restaurant.exception.NotFoundException;
 import com.foodflow.restaurant.model.MenuItem;
 import com.foodflow.restaurant.repository.MenuItemRepository;
 import com.foodflow.restaurant.service.RestaurantService;
@@ -85,7 +86,7 @@ public class RestaurantController {
     @GetMapping("/menu-items/{id}")
     public MenuItem getMenuItemById(@PathVariable Long id){
         return menuItemRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Menu item not found"));
+                .orElseThrow(() -> new NotFoundException("Menu item not found"));
         //return restaurantService.getMenuItemById(id);
 
     }

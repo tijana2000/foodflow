@@ -4,6 +4,7 @@ import com.foodflow.restaurant.dto.CreateMenuItemDTO;
 import com.foodflow.restaurant.dto.CreateRestaurantDTO;
 import com.foodflow.restaurant.dto.MenuItemDTO;
 import com.foodflow.restaurant.dto.RestaurantDTO;
+import com.foodflow.restaurant.exception.NotFoundException;
 import com.foodflow.restaurant.mapper.RestaurantMapper;
 import com.foodflow.restaurant.model.MenuItem;
 import com.foodflow.restaurant.model.Restaurant;
@@ -42,7 +43,7 @@ public class RestaurantService {
     public RestaurantDTO getRestaurantById(Long id){
         return restaurantRepository.findById(id)
                 .map(RestaurantMapper::toRestaurantDTO)
-                .orElseThrow(() -> new RuntimeException("Restaurant not found"));
+                .orElseThrow(() -> new NotFoundException("Restaurant not found"));
     }
 
     public RestaurantDTO createRestaurant(CreateRestaurantDTO createRestaurantDTO){
@@ -53,7 +54,7 @@ public class RestaurantService {
 
     public MenuItemDTO createMenuItem(Long restaurantId, CreateMenuItemDTO createMenuItemDTO) {
         Restaurant restaurant = restaurantRepository.findById(restaurantId)
-                .orElseThrow(() -> new RuntimeException("Restaurant not found"));
+                .orElseThrow(() -> new NotFoundException("Restaurant not found"));
 
         MenuItem menuItem = RestaurantMapper.toMenuItem(createMenuItemDTO, restaurant);
         MenuItem savedMenuItem = menuItemRepository.save(menuItem);
@@ -63,14 +64,14 @@ public class RestaurantService {
 
     public void deleteMenuItem(Long menuItemId) {
         MenuItem menuItem = menuItemRepository.findById(menuItemId)
-                .orElseThrow(() -> new RuntimeException("Menu item not found"));
+                .orElseThrow(() -> new NotFoundException("Menu item not found"));
 
         menuItemRepository.delete(menuItem);
     }
 
     public MenuItemDTO updateMenuItem(Long menuItemId, CreateMenuItemDTO dto) {
         MenuItem menuItem = menuItemRepository.findById(menuItemId)
-                .orElseThrow(() -> new RuntimeException("Menu item not found"));
+                .orElseThrow(() -> new NotFoundException("Menu item not found"));
 
         menuItem.setName(dto.getName());
         menuItem.setPrice(dto.getPrice());
@@ -112,7 +113,7 @@ public class RestaurantService {
     }
     public MenuItemDTO getMenuItemById(Long id){
         MenuItem menuItem = menuItemRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Menu item not found"));
+                .orElseThrow(() -> new NotFoundException("Menu item not found"));
         return RestaurantMapper.toMenuItemDTO(menuItem);
     }
 }
