@@ -1,0 +1,135 @@
+@use '../../styles/variables' as *;
+
+.homePage {
+
+    min-height: 100vh;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-xl;
+
+}
+
+.formCard {
+    width: 100%;
+    max-width: 340px;
+    min-height: 500px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 14px 40px 42px;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+    transform: translateY(24px);
+
+    h1 {
+        margin-top: 0;
+        font-size: 28px;
+        margin-bottom: 2px;
+        color: $color-text-primary;
+    }
+
+    >p {
+        margin-top: 0;
+        font-size: 14px;
+        color: $color-text-secondary;
+        margin-bottom: 10px;
+    }
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    input {
+        height: 38px;
+        border: 1px solid #d1d5db;
+        border-radius: 999px;
+        padding: 0 $spacing-md;
+        outline: none;
+        background-color: $color-white;
+
+    }
+
+}
+
+.primaryButton {
+    height: 40px;
+    border: none;
+    border-radius: 999px;
+    background-color: #111111;
+    color: $color-white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin: 14px 0 10px;
+
+    span {
+        flex: 1;
+        height: 1px;
+        background-color: #e5e7eb;
+    }
+
+    p {
+        margin: 0;
+        font-size: 13px;
+        color: $color-text-secondary;
+    }
+
+}
+
+.socialButton {
+    width: 100%;
+    height: 36px;
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+    background-color: $color-white;
+    margin-bottom: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.googleLogo {
+    color: #4285f4;
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.facebookLogo{
+    width: 18px;
+    height: 18px;
+    background-color: #1877f2;
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.loginText {
+    margin-top: 18px;
+    font-size: 13px;
+    color: $color-text-secondary;
+
+    button {
+        border: none;
+        background: none;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+}

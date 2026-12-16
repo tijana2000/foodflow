@@ -1,0 +1,16 @@
+@use './variables.scss' as *;
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: $color-background;
+    color: $color-text-primary;
+}
+
+button {
+    font-family: inherit;
+}
+

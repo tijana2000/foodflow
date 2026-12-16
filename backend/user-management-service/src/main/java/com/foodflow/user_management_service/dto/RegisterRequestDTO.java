@@ -7,7 +7,6 @@ public class RegisterRequestDTO {
     private String role;
 
     public RegisterRequestDTO(){
-
     }
 
     public String getFullName() {
